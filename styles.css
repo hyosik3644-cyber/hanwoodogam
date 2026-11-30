@@ -343,3 +343,13 @@ section { padding: 130px 0; position: relative; }
   .reveal, .hero .eyebrow, .hero-title, .hero-sub, .hero-actions { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Business band (home) */
+.biz-band { background: linear-gradient(120deg, #2a0c09, #150f0c 60%); border-top: 1px solid var(--line); }
+.biz-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 70px; align-items: center; }
+.biz-photo { overflow: hidden; border: 1px solid var(--line); }
+.biz-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.biz-text h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.biz-text .btn { margin-top: 36px; }
+@media (max-width: 1024px) { .biz-inner { grid-template-columns: 1fr; gap: 44px; } }
+@media (max-width: 760px) { .biz-text .btn { width: 100%; } }
