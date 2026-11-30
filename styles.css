@@ -353,3 +353,5 @@ section { padding: 130px 0; position: relative; }
 .biz-text .btn { margin-top: 36px; }
 @media (max-width: 1024px) { .biz-inner { grid-template-columns: 1fr; gap: 44px; } }
 @media (max-width: 760px) { .biz-text .btn { width: 100%; } }
+.menu-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.menu-list li { font-size: .84rem; color: var(--cream); border: 1px solid var(--line-strong); padding: 4px 11px; }
