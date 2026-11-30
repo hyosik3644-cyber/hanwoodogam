@@ -365,3 +365,5 @@ section { padding: 130px 0; position: relative; }
 .sent-msg { color: var(--cream); margin-bottom: 14px; }
 .sent-box textarea { width: 100%; background: var(--bg-2); color: var(--text); border: 1px solid var(--line-strong); padding: 12px 14px; font-family: var(--sans); font-size: .92rem; resize: vertical; color-scheme: dark; }
 .sent-box .btn { width: 100%; margin-top: 14px; }
+.product-img.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2px; background: var(--bg); }
+.product-img.grid6 img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
