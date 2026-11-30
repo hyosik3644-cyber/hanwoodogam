@@ -1,6 +1,20 @@
 (function () {
   var MAIL = 'hwdg0701@gmail.com';
+  var KAKAO_SHOP = 'https://open.kakao.com/o/gt32vyHi';   // 개인 구매 · 선물세트 구매 오픈채팅
   var page = document.body.dataset.page;
+
+  // 오른쪽 아래 카카오톡 오픈채팅 버튼 (모든 페이지)
+  var kakao = document.createElement('a');
+  kakao.className = 'kakao-float';
+  kakao.href = KAKAO_SHOP;
+  kakao.target = '_blank';
+  kakao.rel = 'noopener';
+  kakao.setAttribute('aria-label', '카카오톡 오픈채팅으로 문의하기');
+  kakao.innerHTML =
+    '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2C9.5 2 1 8.6 1 16.8c0 5.3 3.6 10 9 12.6l-1.8 6.4c-.2.6.5 1.1 1 .7l7.6-5c1 .1 2.1.2 3.2.2 10.5 0 19-6.6 19-14.9S30.5 2 20 2z" fill="#3a1d1d"/>' +
+    '<text x="20" y="20.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fee500">TALK</text></svg>' +
+    '<span class="kakao-float-label">카톡 문의</span>';
+  document.body.appendChild(kakao);
   var header = document.querySelector('.site-header');
   var nav = document.getElementById('nav');
   var menuBtn = document.getElementById('menuBtn');
@@ -67,7 +81,6 @@
 
   // 구매문의 폼: 문의 종류에 따라 카카오톡 대화방으로 연결
   // KAKAO_BIZ 가 비어 있으면 기업 문의는 이메일로 받음
-  var KAKAO_SHOP = 'https://open.kakao.com/o/gt32vyHi';   // 개인 구매 · 선물세트 구매
   var KAKAO_BIZ = '';                                      // 식당 납품 · 입점 · 기업 단체선물 · 팝업 (대표 카톡)
   var SHOP_TYPES = ['개인 구매', '선물세트 구매'];
 

@@ -367,3 +367,26 @@ section { padding: 130px 0; position: relative; }
 .sent-box .btn { width: 100%; margin-top: 14px; }
 .product-img.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2px; background: var(--bg); }
 .product-img.grid6 img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+
+/* Floating KakaoTalk button */
+.kakao-float {
+  position: fixed; right: 24px; bottom: 24px; z-index: 40;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #fee500; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.kakao-float svg { width: 34px; height: 31px; margin-top: 2px; }
+.kakao-float:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 0, 0, .55); }
+.kakao-float-label {
+  position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; background: #fee500; color: #191919; font-size: .85rem; font-weight: 500;
+  padding: 7px 14px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.kakao-float:hover .kakao-float-label, .kakao-float:focus-visible .kakao-float-label { opacity: 1; }
+@media (max-width: 760px) {
+  .kakao-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+  .kakao-float svg { width: 30px; height: 27px; }
+  .kakao-float-label { display: none; }
+}
