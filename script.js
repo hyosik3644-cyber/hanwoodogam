@@ -17,26 +17,59 @@
   document.body.appendChild(kakao);
   var header = document.querySelector('.site-header');
   var nav = document.getElementById('nav');
-  var menuBtn = document.getElementById('menuBtn');
+  // 현재 페이지 / 카테고리 메뉴 표시
+  function markNav() {
+    nav.querySelectorAll('a').forEach(function (a) { a.classList.remove('active'); });
+    var sel = '[data-nav="' + page + '"]';
+    if (page === 'products') sel = '[data-cat="' + (location.hash.slice(1) || 'all') + '"]';
+    var cur = nav.querySelector(sel);
+    if (cur) {
+      cur.classList.add('active');
+      if (cur.scrollIntoView && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  }
+  markNav();
+  window.addEventListener('hashchange', markNav);
 
-  // 현재 페이지 메뉴 표시
-  var cur = nav.querySelector('[data-nav="' + page + '"]');
-  if (cur && !cur.classList.contains('nav-cta')) cur.classList.add('active');
-
-  // 스크롤하면 상단 메뉴에 배경
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  // 스크롤하면 상단 메뉴에 그림자
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 10); }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // 모바일 메뉴
-  function setMenu(open) {
-    nav.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    document.body.style.overflow = open ? 'hidden' : '';
+  // 메인 사진 슬라이드 (6초마다 넘김, 마우스를 올리면 멈춤)
+  var slider = document.querySelector('.hero-slider');
+  if (slider) {
+    var slides = slider.querySelectorAll('.slide');
+    var dots = slider.querySelectorAll('.slide-dots button');
+    var idx = 0, timer = null;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        var on = i === idx;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        var link = s.querySelector('a'); if (link) link.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); d.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
+    }
+    function play() { if (still) return; stop(); timer = setInterval(function () { show(idx + 1); }, 6000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    slider.querySelector('.prev').addEventListener('click', function () { show(idx - 1); play(); });
+    slider.querySelector('.next').addEventListener('click', function () { show(idx + 1); play(); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); play(); }); });
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', play);
+    // 휴대폰에서 손가락으로 밀어 넘기기
+    var x0 = null;
+    slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); }
+      x0 = null; play();
+    });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+    play();
   }
-  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
   // 스크롤 시 부드럽게 나타나기
   var items = document.querySelectorAll('.reveal');
@@ -73,6 +106,7 @@
       t.addEventListener('click', function () {
         filter(t.dataset.filter);
         history.replaceState(null, '', t.dataset.filter === 'all' ? 'products.html' : '#' + t.dataset.filter);
+        markNav();
       });
     });
     filter(location.hash.slice(1) || 'all');

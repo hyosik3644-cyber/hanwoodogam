@@ -18,31 +18,127 @@
 </head>
 <body data-page="home">
 
+<div class="top-bar"><a href="https://open.kakao.com/o/gt32vyHi" target="_blank" rel="noopener">명절 · 기업 선물세트 상담 접수 중 <b>카카오톡 문의 →</b></a></div>
+
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="wrap header-top">
+    <a href="about.html" class="hd-side hd-left">회사소개</a>
     <a href="index.html" class="logo" aria-label="한우도감 홈"><img src="images/logo.png?v=2" alt="한우도감" width="387" height="77"></a>
-    <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="about.html" data-nav="about">회사소개</a>
-      <a href="products.html" data-nav="products">제품</a>
-      <a href="contact.html" data-nav="contact" class="nav-cta">구매문의</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
-    </button>
+    <div class="hd-side hd-right">
+      <a href="https://open.kakao.com/o/gt32vyHi" target="_blank" rel="noopener" class="hd-kakao" aria-label="카카오톡 문의">카톡 문의</a>
+      <a href="contact.html" class="hd-cta">구매문의</a>
+    </div>
   </div>
+  <nav class="cat-nav" id="nav" aria-label="카테고리">
+    <div class="wrap cat-inner">
+      <a href="products.html" data-nav="products" data-cat="all">전체보기</a>
+      <a href="products.html#hanwoo" data-cat="hanwoo">1++ 한우</a>
+      <a href="products.html#handon" data-cat="handon">한돈 · 녹돈</a>
+      <a href="products.html#gift" data-cat="gift">선물세트</a>
+      <a href="products.html#etc" data-cat="etc">밀키트 · 납품</a>
+      <a href="about.html" data-nav="about">회사소개</a>
+      <a href="contact.html" data-nav="contact">구매문의</a>
+    </div>
+  </nav>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="hero-photo" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Premium Hanwoo · Water Aging</p>
-      <h1 class="hero-title">물로 깨운<br><em>1++ 한우</em>의<br>깊은 맛</h1>
-      <p class="hero-sub">한우도감은 워터에이징으로 숙성한 1++ 한우와 한돈(녹돈)을 선물세트와 밀키트로 정성껏 담아냅니다.</p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-gold">제품 보기</a>
-        <a href="contact.html" class="btn btn-line">구매 · 제휴 문의</a>
+  <section class="hero-slider" aria-roledescription="carousel" aria-label="한우도감 소개">
+    <div class="slides">
+      <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 4" style="--img:url('images/hero-meat.jpg');--pos:75% center">
+        <div class="wrap slide-inner">
+          <p class="eyebrow">Premium Hanwoo · Water Aging</p>
+          <h1 class="slide-title">물로 깨운<br><em>1++ 한우</em>의 깊은 맛</h1>
+          <p class="slide-sub">워터에이징으로 숙성한 최상위 등급 1++ 한우를<br class="br-pc"> 한우도감이 정성껏 손질해 전합니다.</p>
+          <a href="products.html#hanwoo" class="btn btn-gold">한우 보기</a>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4" style="--img:url('images/slide-gift.jpg');--pos:center" aria-hidden="true">
+        <div class="wrap slide-inner">
+          <p class="eyebrow">Premium Gift Set</p>
+          <h2 class="slide-title">마음을 전하는<br><em>한우 선물세트</em></h2>
+          <p class="slide-sub">명절과 기념일, 감사의 자리에 어울리는<br class="br-pc"> 품격 있는 구성으로 준비합니다.</p>
+          <a href="products.html#gift" class="btn btn-gold" tabindex="-1">선물세트 보기</a>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4" style="--img:url('images/slide-mealkit.jpg');--pos:center" aria-hidden="true">
+        <div class="wrap slide-inner">
+          <p class="eyebrow">Meal Kit</p>
+          <h2 class="slide-title">한 끼를 편리하게<br><em>한우도감 밀키트</em></h2>
+          <p class="slide-sub">밀푀유나베, 찌개, 큐브스테이크까지<br class="br-pc"> 손질과 양념을 마쳐 바로 조리하면 됩니다.</p>
+          <a href="products.html#etc" class="btn btn-gold" tabindex="-1">밀키트 보기</a>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4" style="--img:url('images/slide-business.jpg');--pos:center 40%" aria-hidden="true">
+        <div class="wrap slide-inner">
+          <p class="eyebrow">For Business</p>
+          <h2 class="slide-title">기업 선물 · 납품<br><em>입점 · 팝업 제안</em></h2>
+          <p class="slide-sub">명절마다 기업 선물세트를 대량으로 제작하고 출고해 왔습니다.<br class="br-pc"> 수량과 일정에 맞춰 함께 준비합니다.</p>
+          <a href="contact.html" class="btn btn-gold" tabindex="-1">기업 · 제휴 문의</a>
+        </div>
+      </div>
+    </div>
+    <button class="slide-arrow prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="slide-arrow next" type="button" aria-label="다음 사진">›</button>
+    <div class="slide-dots" role="tablist" aria-label="사진 선택">
+      <button type="button" role="tab" aria-label="1번째 사진" aria-selected="true" class="on"></button>
+      <button type="button" role="tab" aria-label="2번째 사진" aria-selected="false"></button>
+      <button type="button" role="tab" aria-label="3번째 사진" aria-selected="false"></button>
+      <button type="button" role="tab" aria-label="4번째 사진" aria-selected="false"></button>
+    </div>
+  </section>
+
+  <section class="shop">
+    <div class="wrap">
+      <div class="shop-head reveal">
+        <div><p class="eyebrow">Best</p><h2>한우도감 베스트</h2></div>
+        <a href="products.html#hanwoo" class="text-link">전체보기 →</a>
+      </div>
+      <div class="shop-grid">
+        <a href="products.html#hanwoo" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-yukhoe.jpg" alt="한우 육회" loading="lazy"></div>
+          <h3>육회</h3>
+        </a>
+        <a href="products.html#hanwoo" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-ansim.jpg" alt="한우 안심" loading="lazy"></div>
+          <h3>안심</h3>
+        </a>
+        <a href="products.html#hanwoo" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-chaekkeut.jpg" alt="한우 채끝" loading="lazy"></div>
+          <h3>채끝</h3>
+        </a>
+        <a href="products.html#hanwoo" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-salchi.jpg" alt="한우 살치등심 새우등심" loading="lazy"></div>
+          <h3>살치등심 · 새우등심</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop shop-alt">
+    <div class="wrap">
+      <div class="shop-head reveal">
+        <div><p class="eyebrow">Gift &amp; Meal Kit</p><h2>선물세트 · 밀키트</h2></div>
+        <a href="products.html#gift" class="text-link">전체보기 →</a>
+      </div>
+      <div class="shop-grid">
+        <a href="products.html#hanwoo" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-modum.jpg" alt="한우모둠" loading="lazy"></div>
+          <h3>한우모둠</h3>
+        </a>
+        <a href="products.html#gift" class="shop-card reveal">
+          <div class="shop-img"><img src="images/gift-holiday.jpg" alt="명절 선물세트" loading="lazy"></div>
+          <h3>명절 선물세트</h3>
+        </a>
+        <a href="products.html#gift" class="shop-card reveal">
+          <div class="shop-img"><img src="images/p-cake.jpg" alt="한돈 고기케이크" loading="lazy"></div>
+          <h3>한돈 고기케이크</h3>
+        </a>
+        <a href="products.html#etc" class="shop-card reveal">
+          <div class="shop-img"><img src="images/mealkit-1.jpg" alt="밀푀유나베 밀키트" loading="lazy"></div>
+          <h3>밀키트</h3>
+        </a>
       </div>
     </div>
   </section>
@@ -60,27 +156,6 @@
         <article class="pillar reveal"><span class="pillar-no">04</span><h3>한 끼 밀키트</h3><p>손질과 양념을 마친 밀키트로 한 끼 식사를 편리하게 즐기세요.</p></article>
       </div>
       <div class="center-link reveal"><a href="about.html" class="text-link">회사소개 자세히 보기 →</a></div>
-    </div>
-  </section>
-
-  <section class="best">
-    <div class="wrap">
-      <div class="section-head center reveal">
-        <p class="eyebrow">Best Menu</p>
-        <h2>한우도감 베스트</h2>
-      </div>
-      <div class="best-grid">
-        <a href="products.html#hanwoo" class="best-item reveal"><img src="images/p-yukhoe.jpg" alt="한우도감 BEST 01 육회" loading="lazy"><div><strong>육회</strong><span>BEST 01</span></div></a>
-        <a href="products.html#hanwoo" class="best-item reveal"><img src="images/p-ansim.jpg" alt="한우도감 BEST 02 안심" loading="lazy"><div><strong>안심</strong><span>BEST 02</span></div></a>
-        <a href="products.html#hanwoo" class="best-item reveal"><img src="images/p-chaekkeut.jpg" alt="한우도감 BEST 03 채끝" loading="lazy"><div><strong>채끝</strong><span>BEST 03</span></div></a>
-      </div>
-      <div class="cat-row reveal">
-        <a href="products.html#hanwoo" class="cat-chip">1++ 한우</a>
-        <a href="products.html#handon" class="cat-chip">한돈 · 녹돈</a>
-        <a href="products.html#gift" class="cat-chip">선물세트</a>
-        <a href="products.html#etc" class="cat-chip">밀키트 · 납품</a>
-      </div>
-      <div class="center-link reveal"><a href="products.html" class="text-link">전체 제품 보기 →</a></div>
     </div>
   </section>
 
