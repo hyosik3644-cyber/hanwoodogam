@@ -355,3 +355,13 @@ section { padding: 130px 0; position: relative; }
 @media (max-width: 760px) { .biz-text .btn { width: 100%; } }
 .menu-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .menu-list li { font-size: .84rem; color: var(--cream); border: 1px solid var(--line-strong); padding: 4px 11px; }
+
+/* KakaoTalk */
+.kakao-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fee500; color: #191919; font-weight: 500; padding: 15px 20px; transition: filter .3s; }
+.kakao-btn:hover { filter: brightness(.95); }
+.kakao-ico { font-size: .62rem; font-weight: 700; letter-spacing: .04em; background: #191919; color: #fee500; border-radius: 10px 10px 10px 2px; padding: 3px 6px; }
+.side-note { color: var(--muted); font-size: .82rem; margin: 8px 0 24px; text-align: center; }
+.sent-box { margin-top: 24px; border: 1px solid var(--red); background: var(--bg); padding: 24px; }
+.sent-msg { color: var(--cream); margin-bottom: 14px; }
+.sent-box textarea { width: 100%; background: var(--bg-2); color: var(--text); border: 1px solid var(--line-strong); padding: 12px 14px; font-family: var(--sans); font-size: .92rem; resize: vertical; color-scheme: dark; }
+.sent-box .btn { width: 100%; margin-top: 14px; }
